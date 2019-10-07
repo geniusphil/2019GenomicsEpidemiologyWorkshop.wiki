@@ -71,6 +71,11 @@ export PATH=$VEP_PATH/htslib:$PATH
 
 Download and unpack VEP's offline cache for GRCh37, GRCh38, and GRCm38:
 ```bash
+# wget
+wget -c http://ftp.ensembl.org/pub/release-98/variation/vep/homo_sapiens_vep_98_GRCh37.tar.gz
+wget -c http://ftp.ensembl.org/pub/release-98/variation/vep/homo_sapiens_vep_98_GRCh38.tar.gz
+
+# rsync
 rsync -zvh rsync://ftp.ensembl.org/ensembl/pub/release-$VER/variation/vep/homo_sapiens_vep_$VER\_GRCh37.tar.gz $VEP_DATA
 rsync -zvh rsync://ftp.ensembl.org/ensembl/pub/release-$VER/variation/vep/homo_sapiens_vep_$VER\_GRCh38.tar.gz $VEP_DATA
 rsync -zvh rsync://ftp.ensembl.org/ensembl/pub/release-$VER/variation/vep/mus_musculus_vep_$VER\_GRCm38.tar.gz $VEP_DATA
@@ -80,9 +85,9 @@ cat $VEP_DATA/*_vep_$VER\_GRC{h37,h38,m38}.tar.gz | tar -izxf - -C $VEP_DATA
 Install the Ensembl API, the reference FASTAs for GRCh37/GRCh38/GRCm38:
 ```bash
 perl INSTALL.pl --AUTO a --DESTDIR $VEP_PATH --CACHEDIR $VEP_DATA --NO_HTSLIB
-perl INSTALL.pl --AUTO f --SPECIES homo_sapiens --ASSEMBLY GRCh37 --DESTDIR $VEP_PATH --CACHEDIR $VEP_DATA
-perl INSTALL.pl --AUTO f --SPECIES homo_sapiens --ASSEMBLY GRCh38 --DESTDIR $VEP_PATH --CACHEDIR $VEP_DATA
-perl INSTALL.pl --AUTO f --SPECIES mus_musculus --ASSEMBLY GRCm38 --DESTDIR $VEP_PATH --CACHEDIR $VEP_DATA
+perl INSTALL.pl --AUTO afp --SPECIES homo_sapiens --ASSEMBLY GRCh37 --DESTDIR $VEP_PATH --CACHEDIR $VEP_DATA
+perl INSTALL.pl --AUTO afp --SPECIES homo_sapiens --ASSEMBLY GRCh38 --DESTDIR $VEP_PATH --CACHEDIR $VEP_DATA
+perl INSTALL.pl --AUTO afp --SPECIES mus_musculus --ASSEMBLY GRCm38 --DESTDIR $VEP_PATH --CACHEDIR $VEP_DATA
 ```
 
 Convert the offline cache for use with tabix, that significantly speeds up the lookup of known variants:
@@ -90,6 +95,18 @@ Convert the offline cache for use with tabix, that significantly speeds up the l
 perl convert_cache.pl --species homo_sapiens --version $VER\_GRCh37 --dir $VEP_DATA
 perl convert_cache.pl --species homo_sapiens --version $VER\_GRCh38 --dir $VEP_DATA
 perl convert_cache.pl --species mus_musculus --version $VER\_GRCm38 --dir $VEP_DATA
+```
+
+VEP Plugins installaton
+```bash
+# List the available plugins:
+perl INSTALL.pl -a p --PLUGINS list
+
+# Download/install all the available plugins:
+perl INSTALL.pl -a p --PLUGINS all
+
+# Download/install a defined list of plugins, e.g.:
+perl INSTALL.pl -a p --PLUGINS dbNSFP,CADD,G2P
 ```
 
 Download the `liftOver` binary down the same path, and make it executable:
@@ -139,6 +156,5 @@ Test running VEP in offline mode the provided sample VCFs:
 ## GRChm38
 ./vep --species mus_musculus --assembly GRCm38 --offline --no_progress --no_stats --sift b --ccds --uniprot --hgvs --symbol --numbers --domains --gene_phenotype --canonical --protein --biotype --uniprot --tsl --pubmed --variant_class --shift_hgvs 1 --check_existing --total_length --allele_number --no_escape --xref_refseq --failed 1 --vcf --minimal --flag_pick_allele --pick_order canonical,tsl,biotype,rank,ccds,length --dir $VEP_DATA --fasta $VEP_DATA/mus_musculus/$VER\_GRCm38/Mus_musculus.GRCm38.dna.toplevel.fa.gz --input_file examples/mus_musculus_GRCm38.vcf --output_file examples/mus_musculus_GRCm38.vep.vcf --regulatory
 ```
-
 ---
 > Fork by https://gist.github.com/ckandoth/5390e3ae4ecf182fa92f6318cfa9fa97
