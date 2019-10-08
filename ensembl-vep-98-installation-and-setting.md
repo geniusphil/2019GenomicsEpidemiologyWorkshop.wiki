@@ -8,6 +8,7 @@ sudo apt-get install -y make cmake gcc g++ autoconf
 sudo apt-get install -y lftp curl wget bzip2 git unzip pigz
 sudo apt-get install -y libncurses-dev zlib1g-dev libbz2-dev liblzma-dev
 sudo apt-get install -y libdbi-perl libddb-mysql-perl
+sudo apt-get install -y libjson-perl
 sudo apt-get indatll -y unzip
 
 ## For RHEL/CentOS system admins ##
